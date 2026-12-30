@@ -14,6 +14,12 @@ Problems focusing on lexical scope, closures, and data encapsulation:
 
 - **[Create Counter Object](closures-and-scope/create-counter-object/)** - Using getters and closures for auto-incrementing properties
 
+### [Array Methods](array-methods/)
+
+Implement JavaScript's built-in array methods from scratch:
+
+- **[Implement Array.prototype.map()](array-methods/implement-map/)** - Transform array elements with callbacks
+
 ---
 
 ## 🎯 Why These Challenges Matter
@@ -31,6 +37,7 @@ While traditional algorithm challenges (like those on LeetCode) are language-agn
 ## 🧩 Challenge Categories (Planned)
 
 - ✅ **Closures and Scope** - Lexical scope, closure patterns, data privacy
+- ✅ **Array Methods** - Implementing built-in array methods from scratch
 - 🔲 **Object-Oriented JavaScript** - Prototypes, inheritance, `this` keyword
 - 🔲 **Asynchronous JavaScript** - Promises, async/await, event loop
 - 🔲 **Functional Programming** - Higher-order functions, currying, composition
@@ -58,12 +65,15 @@ challenge-name/
 ## 🎓 Learning Path
 
 ### Beginner
+
 Start with closures and basic scope challenges. These form the foundation of JavaScript's execution model.
 
 ### Intermediate
+
 Move to object-oriented patterns, asynchronous code, and functional programming concepts.
 
 ### Advanced
+
 Tackle performance optimization, advanced patterns, and low-level JavaScript features like proxies and symbols.
 
 ---
