@@ -20,6 +20,7 @@ Challenges focused on implementing JavaScript's built-in array methods from scra
 ### Beginner
 
 - **[Implement Array.prototype.map()](implement-map/)** - Transform array elements with a callback function
+- **[Implement Array.prototype.reduce()](implement-reduce/)** - Reduce an array to a single value using an accumulator
 
 ---
 
@@ -28,12 +29,13 @@ Challenges focused on implementing JavaScript's built-in array methods from scra
 ### Higher-Order Functions
 
 A **higher-order function** is a function that:
+
 - Takes one or more functions as arguments, OR
 - Returns a function as its result
 
 ```javascript
 // map() is a higher-order function
-[1, 2, 3].map(x => x * 2) // Takes a function as argument
+[1, 2, 3].map((x) => x * 2); // Takes a function as argument
 ```
 
 ---
@@ -45,7 +47,7 @@ Many array methods accept an optional `thisArg` parameter that sets the `this` c
 ```javascript
 const multiplier = { factor: 10 };
 
-[1, 2, 3].map(function(num) {
+[1, 2, 3].map(function (num) {
   return num * this.factor;
 }, multiplier); // thisArg sets 'this' to multiplier
 // Output: [10, 20, 30]
@@ -64,14 +66,14 @@ function greet(greeting) {
   return `${greeting}, ${this.name}!`;
 }
 
-const person = { name: 'Alice' };
-greet.call(person, 'Hello'); // "Hello, Alice!"
+const person = { name: "Alice" };
+greet.call(person, "Hello"); // "Hello, Alice!"
 ```
 
 In array method implementations, we use `.call()` to pass `thisArg`:
 
 ```javascript
-callback.call(thisArg, element, index, array)
+callback.call(thisArg, element, index, array);
 ```
 
 ---
@@ -81,11 +83,11 @@ callback.call(thisArg, element, index, array)
 A **sparse array** is an array with empty slots (not `undefined`, but truly empty):
 
 ```javascript
-const sparse = [1, , 3];  // Index 1 is empty
+const sparse = [1, , 3]; // Index 1 is empty
 
-console.log(sparse.length);  // 3
-console.log(1 in sparse);    // false (empty slot)
-console.log(sparse[1]);      // undefined (but it's an empty slot)
+console.log(sparse.length); // 3
+console.log(1 in sparse); // false (empty slot)
+console.log(sparse[1]); // undefined (but it's an empty slot)
 ```
 
 **How to detect empty slots:**
@@ -94,18 +96,19 @@ console.log(sparse[1]);      // undefined (but it's an empty slot)
 const arr = [1, undefined, 3, , 5];
 
 // Check if index exists
-console.log(1 in arr);  // true (has undefined)
-console.log(3 in arr);  // false (empty slot)
+console.log(1 in arr); // true (has undefined)
+console.log(3 in arr); // false (empty slot)
 
 // Native methods preserve empty slots
-arr.map(x => x * 2);  // [2, NaN, 6, empty, 10]
+arr.map((x) => x * 2); // [2, NaN, 6, empty, 10]
 ```
 
 **In implementations, use the `in` operator:**
 
 ```javascript
 for (let i = 0; i < array.length; i++) {
-  if (i in array) {  // Skip empty slots
+  if (i in array) {
+    // Skip empty slots
     // Process array[i]
   }
 }
@@ -168,9 +171,9 @@ arr.reduceRight(callback(accumulator, element, index, array), initialValue?)
 ### Pattern 1: Transform Each Element (map, filter)
 
 ```javascript
-Array.prototype.myMethod = function(callback, thisArg) {
+Array.prototype.myMethod = function (callback, thisArg) {
   const result = [];
-  
+
   for (let i = 0; i < this.length; i++) {
     if (i in this) {
       // Transform or test the element
@@ -178,7 +181,7 @@ Array.prototype.myMethod = function(callback, thisArg) {
       result.push(value); // or conditionally push
     }
   }
-  
+
   return result;
 };
 ```
@@ -188,7 +191,7 @@ Array.prototype.myMethod = function(callback, thisArg) {
 ### Pattern 2: Find Elements (find, findIndex)
 
 ```javascript
-Array.prototype.myFind = function(callback, thisArg) {
+Array.prototype.myFind = function (callback, thisArg) {
   for (let i = 0; i < this.length; i++) {
     if (i in this) {
       if (callback.call(thisArg, this[i], i, this)) {
@@ -205,7 +208,7 @@ Array.prototype.myFind = function(callback, thisArg) {
 ### Pattern 3: Test All/Some Elements (every, some)
 
 ```javascript
-Array.prototype.myEvery = function(callback, thisArg) {
+Array.prototype.myEvery = function (callback, thisArg) {
   for (let i = 0; i < this.length; i++) {
     if (i in this) {
       if (!callback.call(thisArg, this[i], i, this)) {
@@ -222,10 +225,10 @@ Array.prototype.myEvery = function(callback, thisArg) {
 ### Pattern 4: Reduce to Single Value (reduce)
 
 ```javascript
-Array.prototype.myReduce = function(callback, initialValue) {
+Array.prototype.myReduce = function (callback, initialValue) {
   let accumulator = initialValue;
   let startIndex = 0;
-  
+
   if (initialValue === undefined) {
     // Find first non-empty slot
     while (startIndex < this.length && !(startIndex in this)) {
@@ -234,13 +237,13 @@ Array.prototype.myReduce = function(callback, initialValue) {
     accumulator = this[startIndex];
     startIndex++;
   }
-  
+
   for (let i = startIndex; i < this.length; i++) {
     if (i in this) {
       accumulator = callback(accumulator, this[i], i, this);
     }
   }
-  
+
   return accumulator;
 };
 ```
@@ -253,7 +256,7 @@ Array.prototype.myReduce = function(callback, initialValue) {
 
 ```javascript
 // ❌ Wrong - modifies original
-Array.prototype.myMap = function(callback) {
+Array.prototype.myMap = function (callback) {
   for (let i = 0; i < this.length; i++) {
     this[i] = callback(this[i]);
   }
@@ -261,7 +264,7 @@ Array.prototype.myMap = function(callback) {
 };
 
 // ✅ Correct - creates new array
-Array.prototype.myMap = function(callback, thisArg) {
+Array.prototype.myMap = function (callback, thisArg) {
   const result = new Array(this.length);
   for (let i = 0; i < this.length; i++) {
     if (i in this) {
@@ -296,10 +299,10 @@ for (let i = 0; i < this.length; i++) {
 
 ```javascript
 // ❌ Wrong - only passes element
-callback(this[i])
+callback(this[i]);
 
 // ✅ Correct - passes element, index, array
-callback.call(thisArg, this[i], i, this)
+callback.call(thisArg, this[i], i, this);
 ```
 
 ---
@@ -308,10 +311,10 @@ callback.call(thisArg, this[i], i, this)
 
 ```javascript
 // ❌ Wrong - no context binding
-callback(this[i], i, this)
+callback(this[i], i, this);
 
 // ✅ Correct - binds thisArg
-callback.call(thisArg, this[i], i, this)
+callback.call(thisArg, this[i], i, this);
 ```
 
 ---

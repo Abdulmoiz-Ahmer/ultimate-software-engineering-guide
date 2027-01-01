@@ -19,6 +19,18 @@ Problems focusing on lexical scope, closures, and data encapsulation:
 Implement JavaScript's built-in array methods from scratch:
 
 - **[Implement Array.prototype.map()](array-methods/implement-map/)** - Transform array elements with callbacks
+- **[Implement Array.prototype.reduce()](array-methods/implement-reduce/)** - Reduce an array to a single value
+
+### [Array Manipulation](array-manipulation/)
+
+JavaScript-specific array manipulation focusing on recursion and type safety:
+
+- **[Flatten Array](array-manipulation/flatten-array/)** - Flatten nested arrays recursively with TypeScript types
+
+For algorithmic array problems, see:
+
+- [Two Pointers Pattern](/problem-solving-patterns/two-pointers/) - Move Zeroes, etc.
+- [Hash Maps Pattern](/problem-solving-patterns/hash-maps/) - Longest Consecutive Sequence, etc.
 
 ---
 
