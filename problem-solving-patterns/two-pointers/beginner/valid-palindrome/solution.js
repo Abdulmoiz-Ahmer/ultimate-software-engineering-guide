@@ -20,7 +20,7 @@ function isPalindrome(s) {
         }
 
         // Compare characters (case-insensitive)
-        if (s[left].toLowerCase() !== s[right].toLowerCase()) {
+        if (left<right && s[left].toLowerCase() !== s[right].toLowerCase()) {
             return false; // Early exit if mismatch found
         }
         

@@ -21,7 +21,7 @@ def is_palindrome(s):
             right -= 1
 
         # Compare characters (case-insensitive)
-        if s[left].lower() != s[right].lower():
+        if left<right and s[left].lower() != s[right].lower():
             return False  # Early exit if characters don't match
 
         # Move pointers toward the center

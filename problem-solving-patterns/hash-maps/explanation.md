@@ -85,13 +85,14 @@ A data structure that maps keys to values:
 
 ```javascript
 const map = new Map();
-map.set(key, value);    // Add or update
-const val = map.get(key);  // Retrieve
-map.has(key);           // Check existence
-map.delete(key);        // Remove
+map.set(key, value); // Add or update
+const val = map.get(key); // Retrieve
+map.has(key); // Check existence
+map.delete(key); // Remove
 ```
 
 **Time Complexity:**
+
 - Average: O(1) for insertion, deletion, and lookup
 - Worst case: O(n) due to hash collisions
 
@@ -103,12 +104,13 @@ A collection of unique elements:
 
 ```javascript
 const set = new Set();
-set.add(element);       // Add element
-set.has(element);       // Check existence
-set.delete(element);    // Remove
+set.add(element); // Add element
+set.has(element); // Check existence
+set.delete(element); // Remove
 ```
 
 **Time Complexity:**
+
 - Average: O(1) for insertion, deletion, and lookup
 - Worst case: O(n) due to hash collisions
 
@@ -138,12 +140,12 @@ set.delete(element);    // Remove
 
 ```javascript
 function hasDuplicate(arr) {
-    const seen = new Set();
-    for (const item of arr) {
-        if (seen.has(item)) return true;
-        seen.add(item);
-    }
-    return false;
+  const seen = new Set();
+  for (const item of arr) {
+    if (seen.has(item)) return true;
+    seen.add(item);
+  }
+  return false;
 }
 ```
 
@@ -153,11 +155,11 @@ function hasDuplicate(arr) {
 
 ```javascript
 function characterFrequency(str) {
-    const freq = new Map();
-    for (const char of str) {
-        freq.set(char, (freq.get(char) || 0) + 1);
-    }
-    return freq;
+  const freq = new Map();
+  for (const char of str) {
+    freq.set(char, (freq.get(char) || 0) + 1);
+  }
+  return freq;
 }
 ```
 
@@ -167,15 +169,15 @@ function characterFrequency(str) {
 
 ```javascript
 function twoSum(nums, target) {
-    const map = new Map();
-    for (let i = 0; i < nums.length; i++) {
-        const complement = target - nums[i];
-        if (map.has(complement)) {
-            return [map.get(complement), i];
-        }
-        map.set(nums[i], i);
+  const map = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (map.has(complement)) {
+      return [map.get(complement), i];
     }
-    return [];
+    map.set(nums[i], i);
+  }
+  return [];
 }
 ```
 
@@ -185,11 +187,11 @@ function twoSum(nums, target) {
 
 ```javascript
 function findIndices(arr, target) {
-    const indexMap = new Map();
-    for (let i = 0; i < arr.length; i++) {
-        indexMap.set(arr[i], i);
-    }
-    return indexMap.get(target) ?? -1;
+  const indexMap = new Map();
+  for (let i = 0; i < arr.length; i++) {
+    indexMap.set(arr[i], i);
+  }
+  return indexMap.get(target) ?? -1;
 }
 ```
 
@@ -209,11 +211,13 @@ function findIndices(arr, target) {
 ## Time and Space Complexity
 
 **Time Complexity:**
+
 - Building a hash map: O(n)
 - Lookups: O(1) average
 - Overall for most problems: O(n)
 
 **Space Complexity:**
+
 - O(n) for storing n elements in the worst case
 - Can be optimized in some cases if keys are limited
 
@@ -231,22 +235,37 @@ function findIndices(arr, target) {
 ## Practice Problems by Difficulty
 
 ### Beginner
+
 - Contains Duplicate
 - Valid Anagram
 - Two Sum
 - First Unique Character in a String
 
 ### Intermediate
+
 - Group Anagrams
 - Top K Frequent Elements
 - Subarray Sum Equals K
 - Longest Substring Without Repeating Characters
+- **[Longest Consecutive Sequence](longest-consecutive-sequence/)** - LeetCode #128
 
 ### Advanced
+
 - Minimum Window Substring
-- Longest Consecutive Sequence
 - LRU Cache
 - Find All Anagrams in a String
+
+---
+
+## 📝 Implemented Problems
+
+### Medium
+
+- **[Longest Consecutive Sequence](longest-consecutive-sequence/)** - LeetCode #128
+  - Find the length of the longest consecutive sequence in O(n) time
+  - Difficulty: Medium
+  - Key Concepts: HashSet optimization, sequence start detection, amortized O(n) analysis
+  - Pattern: Use HashSet to identify sequence starts and count consecutive numbers
 
 ---
 

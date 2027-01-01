@@ -17,7 +17,7 @@ The **naive approach** to solving this problem would use nested loops, resulting
 However, by using two pointers moving toward the middle from both ends, we exploit the **symmetry property** of palindromic strings.  
 This allows us to compare elements in a single loop, improving efficiency to **O(n)**.
 
-## Key Characteristics of the Fast and Slow Pointers Pattern
+## Key Characteristics of the Two Pointers Pattern
 
 - **Linear data structure**:  
   The input data can be traversed in a linear fashion, such as an **array**, **linked list**, or **string**.
@@ -28,3 +28,15 @@ This allows us to compare elements in a single loop, improving efficiency to **O
 - **Dynamic pointer movement**:  
   Both pointers move **independently** of each other according to certain conditions or criteria.  
   Additionally, both pointers might move along the **same** or **two different** data structures.
+
+---
+
+## 📝 Problems
+
+### Beginner
+
+- **[Move Zeroes](move-zeroes/)** - LeetCode #283
+  - Move all zeros to the end while maintaining relative order
+  - Difficulty: Easy
+  - Pattern: Two-pass or single-pass with swap
+  - Key Concepts: In-place modification, write pointer optimization
