@@ -40,3 +40,9 @@ This allows us to compare elements in a single loop, improving efficiency to **O
   - Difficulty: Easy
   - Pattern: Two-pass or single-pass with swap
   - Key Concepts: In-place modification, write pointer optimization
+
+- **[Two Sum II](beginner/two-sum-ii/)** - LeetCode #167
+  - Find two numbers in sorted array that sum to target
+  - Difficulty: Medium
+  - Pattern: Opposite-end pointers converging
+  - Key Concepts: Sorted array optimization, O(1) space requirement
